@@ -17,7 +17,7 @@
       flex-direction: column;
       align-items: center;
     }
-    .container { width: 100%; max-width: 720px; }
+    .container { width: 100%; max-width: 740px; }
     .header {
       display: flex;
       justify-content: space-between;
@@ -63,7 +63,7 @@
       box-shadow: 0 0 15px rgba(0, 242, 254, 0.5);
     }
     .subject-card {
-      background: rgba(17, 24, 39, 0.85);
+      background: rgba(17, 24, 39, 0.88);
       border: 1px solid rgba(0, 242, 254, 0.35);
       border-radius: 16px;
       padding: 16px;
@@ -98,22 +98,111 @@
       flex-wrap: wrap;
       gap: 8px;
     }
-    .action-link {
+    .action-btn {
       text-decoration: none;
-      font-size: 0.82rem;
-      padding: 7px 13px;
+      font-size: 0.83rem;
+      padding: 8px 14px;
       border-radius: 10px;
       font-weight: 600;
+      cursor: pointer;
+      border: 1px solid;
+      font-family: inherit;
+    }
+    .btn-paper {
+      background: linear-gradient(90deg, #00f2fe, #4facfe);
+      color: #060913;
+      border-color: #00f2fe;
+    }
+    .btn-quiz {
       background: rgba(56, 189, 248, 0.12);
       color: #38bdf8;
-      border: 1px solid rgba(56, 189, 248, 0.4);
+      border-color: rgba(56, 189, 248, 0.4);
     }
-    .action-link.imp {
+    .btn-imp {
       background: rgba(245, 158, 11, 0.12);
       color: #fbbf24;
       border-color: rgba(245, 158, 11, 0.4);
     }
-    .hidden { display: none; }
+    .hidden { display: none !important; }
+
+    /* Modal Paper Viewer */
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 12px;
+      z-index: 1000;
+    }
+    .modal-content {
+      background: #0f172a;
+      border: 1px solid #00f2fe;
+      border-radius: 16px;
+      width: 100%;
+      max-width: 720px;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 0 25px rgba(0, 242, 254, 0.4);
+    }
+    .modal-header {
+      padding: 14px 18px;
+      border-bottom: 1px solid #1e293b;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .modal-header h2 { font-size: 1.05rem; color: #00f2fe; }
+    .modal-actions { display: flex; gap: 8px; }
+    .print-btn {
+      background: #10b981;
+      color: #060913;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.8rem;
+    }
+    .close-btn {
+      background: #ef4444;
+      color: white;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+    .modal-body {
+      padding: 18px;
+      overflow-y: auto;
+      font-size: 0.9rem;
+      line-height: 1.65;
+      color: #e2e8f0;
+    }
+    .sec-title {
+      background: rgba(0, 242, 254, 0.15);
+      color: #00f2fe;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-weight: 700;
+      margin: 14px 0 8px;
+      border-left: 4px solid #00f2fe;
+    }
+    .q-list { padding-left: 18px; }
+    .q-list li { margin-bottom: 6px; }
+    @media print {
+      body * { visibility: hidden; }
+      #paperModal, #paperModal * { visibility: visible; }
+      #paperModal { position: absolute; left: 0; top: 0; background: white; }
+      .modal-content { border: none; box-shadow: none; background: white; color: black; max-height: none; }
+      .modal-body, .modal-header h2 { color: black !important; }
+      .modal-actions { display: none; }
+    }
   </style>
   <script data-goatcounter="https://goatcounter.com" async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -126,7 +215,7 @@
 
     <div class="title-box">
       <h1>📄 Std 10 Board Papers & Blueprint</h1>
-      <p>નવી બોર્ડ બ્લુપ્રિન્ટ, ગુણભાર અને પ્રેક્ટિસ પેપર ઝોન</p>
+      <p>નવી બોર્ડ બ્લુપ્રિન્ટ, ગુણભાર અને 80 માર્ક્સના IMP મોડેલ પેપર્સ</p>
     </div>
 
     <div class="tabs">
@@ -142,12 +231,13 @@
           <span class="marks-badge">80 Marks Blueprint</span>
         </div>
         <div class="blueprint-info">
-          • વિભાગ A (હેતુલક્ષી): 24 ગુણ | વિભાગ B: 18 ગુણ | વિભાગ C: 18 ગુણ | વિભાગ D: 20 ગુણ<br>
+          • વિભાગ A: 24 ગુણ | વિભાગ B: 18 ગુણ | વિભાગ C: 18 ગુણ | વિભાગ D: 20 ગુણ<br>
           • મુખ્ય પ્રકરણો: આંકડાશાસ્ત્ર, સંભાવના, ત્રિકોણમિતિ, સમાંતર શ્રેણી, વર્તુળ.
         </div>
         <div class="btn-group">
-          <a href="quiz.html" class="action-link">🎯 24 Marks MCQ ટેસ્ટ</a>
-          <a href="revision.html" class="action-link imp">📘 બધા સૂત્રો & IMP</a>
+          <button class="action-btn btn-paper" onclick="openPaper('gseb_maths')">📄 બોર્ડ મોડેલ પેપર (80 ગુણ)</button>
+          <a href="quiz.html" class="action-btn btn-quiz">🎯 MCQ ટેસ્ટ</a>
+          <a href="revision.html" class="action-btn btn-imp">📘 સૂત્રો & IMP</a>
         </div>
       </div>
 
@@ -157,12 +247,13 @@
           <span class="marks-badge">80 Marks Blueprint</span>
         </div>
         <div class="blueprint-info">
-          • વિભાગ A (હેતુલક્ષી): 24 ગુણ | વિભાગ B: 18 ગુણ | વિભાગ C: 18 ગુણ | વિભાગ D: 20 ગુણ<br>
+          • વિભાગ A: 24 ગુણ | વિભાગ B: 18 ગુણ | વિભાગ C: 18 ગુણ | વિભાગ D: 20 ગુણ<br>
           • મુખ્ય પ્રકરણો: જૈવિક ક્રિયાઓ, પ્રકાશ, વિદ્યુત, રાસાયણિક પ્રક્રિયાઓ, એસિડ-બેઇઝ.
         </div>
         <div class="btn-group">
-          <a href="quiz.html" class="action-link">🎯 24 Marks MCQ ટેસ્ટ</a>
-          <a href="science-lab.html" class="action-link imp">🧪 ડિજિટલ pH લેબ</a>
+          <button class="action-btn btn-paper" onclick="openPaper('gseb_sci')">📄 બોર્ડ મોડેલ પેપર (80 ગુણ)</button>
+          <a href="quiz.html" class="action-btn btn-quiz">🎯 MCQ ટેસ્ટ</a>
+          <a href="science-lab.html" class="action-btn btn-imp">🧪 pH લેબ</a>
         </div>
       </div>
 
@@ -172,27 +263,28 @@
           <span class="marks-badge">80 Marks Blueprint</span>
         </div>
         <div class="blueprint-info">
-          • વિભાગ A (હેતુલક્ષી): 24 ગુણ | વિભાગ B: 18 ગુણ | વિભાગ C: 18 ગુણ | વિભાગ D (નકશા સહિત): 20 ગુણ<br>
+          • વિભાગ A: 24 ગુણ | વિભાગ B: 18 ગુણ | વિભાગ C: 18 ગુણ | વિભાગ D (નકશા સહિત): 20 ગુણ<br>
           • નકશાપૂર્તિ (4 ગુણ) અને જોડકાં-ખરા ખોટાની ખાસ પ્રેક્ટિસ.
         </div>
         <div class="btn-group">
-          <a href="quiz.html" class="action-link">🎯 24 Marks MCQ ટેસ્ટ</a>
-          <a href="revision.html" class="action-link imp">📘 IMP પ્રશ્નો & નકશા</a>
+          <button class="action-btn btn-paper" onclick="openPaper('gseb_ss')">📄 બોર્ડ મોડેલ પેપર (80 ગુણ)</button>
+          <a href="quiz.html" class="action-btn btn-quiz">🎯 MCQ ટેસ્ટ</a>
+          <a href="revision.html" class="action-btn btn-imp">📘 IMP & નકશા</a>
         </div>
       </div>
 
       <div class="subject-card">
         <div class="subject-header">
-          <h3>📖 ગુજરાતી, અંગ્રેજી & સંસ્કૃત</h3>
+          <h3>📖 ગુજરાતી & અંગ્રેજી (Languages)</h3>
           <span class="marks-badge">80 Marks Each</span>
         </div>
         <div class="blueprint-info">
-          • વ્યાકરણ વિભાગ (16 થી 20 ગુણ), ગદ્ય-પદ્ય આધારિત પ્રશ્નો અને અર્થગ્રહણ/નિબંધ લેખન.<br>
-          • વ્યાકરણમાં પૂરા માર્ક્સ મેળવવા Revision Hub નો ઉપયોગ કરો.
+          • વ્યાકરણ વિભાગ (16 થી 20 ગુણ), ગદ્ય-પદ્ય પ્રશ્નો, અર્થગ્રહણ અને નિબંધ લેખન.<br>
+          • બોર્ડ પરીક્ષાની નવી પેટર્ન મુજબ IMP પ્રશ્નપત્ર.
         </div>
         <div class="btn-group">
-          <a href="quiz.html" class="action-link">🎯 વ્યાકરણ ક્વિઝ</a>
-          <a href="revision.html" class="action-link imp">📘 વ્યાકરણ & IMP નોટ્સ</a>
+          <button class="action-btn btn-paper" onclick="openPaper('gseb_guj')">📄 ગુજરાતી મોડેલ પેપર</button>
+          <button class="action-btn btn-paper" onclick="openPaper('gseb_eng')">📄 English Model Paper</button>
         </div>
       </div>
     </div>
@@ -205,56 +297,8 @@
           <span class="marks-badge">80 Marks Pattern</span>
         </div>
         <div class="blueprint-info">
-          • Section A: 20 MCQs (20 Marks) | Section B: 5 VSA (10 Marks) | Section C: 6 SA (18 Marks) | Section D: 4 LA (20 Marks) | Section E: 3 Case-Based (12 Marks).
+          • Sec A: 20 MCQs (20M) | Sec B: 5 VSA (10M) | Sec C: 6 SA (18M) | Sec D: 4 LA (20M) | Sec E: 3 Case-Based (12M).
         </div>
         <div class="btn-group">
-          <a href="quiz.html" class="action-link">🎯 CBSE MCQ Practice</a>
-          <a href="revision.html" class="action-link imp">📘 Formula Sheet</a>
-        </div>
-      </div>
-
-      <div class="subject-card">
-        <div class="subject-header">
-          <h3>🔬 Science (Physics, Chem, Bio)</h3>
-          <span class="marks-badge">80 Marks Pattern</span>
-        </div>
-        <div class="blueprint-info">
-          • 50% Competency-Based Questions (MCQs, Assertion-Reason & Case Study) + Short & Long Answer Questions.
-        </div>
-        <div class="btn-group">
-          <a href="quiz.html" class="action-link">🎯 Competency MCQs</a>
-          <a href="science-lab.html" class="action-link imp">🧪 Virtual Science Lab</a>
-        </div>
-      </div>
-
-      <div class="subject-card">
-        <div class="subject-header">
-          <h3>🌍 Social Science & English</h3>
-          <span class="marks-badge">80 Marks Pattern</span>
-        </div>
-        <div class="blueprint-info">
-          • History, Geography, Civics, Economics (including 5 Marks Map Work) & English Grammar/Literature.
-        </div>
-        <div class="btn-group">
-          <a href="quiz.html" class="action-link">🎯 Chapter-wise Quiz</a>
-          <a href="revision.html" class="action-link imp">📘 Quick Revision</a>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    function switchBoard(board, btn) {
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      if (board === 'gseb') {
-        document.getElementById('gseb-section').classList.remove('hidden');
-        document.getElementById('cbse-section').classList.add('hidden');
-      } else {
-        document.getElementById('cbse-section').classList.remove('hidden');
-        document.getElementById('gseb-section').classList.add('hidden');
-      }
-    }
-  </script>
-</body>
-</html>
+          <button class="action-btn btn-paper" onclick="openPaper('cbse_maths')">📄 CBSE Sample Paper (80M)</button>
+          
