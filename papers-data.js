@@ -156,37 +156,56 @@ const fullPapers = {
     "<li>ભાવવધારાના મુખ્ય કારણો અને તેને નિયંત્રણમાં લેવાના ઉપાયો જણાવો. <span class='yr'>March 2023</span></li>" +
     "<li><b>નકશાપૂર્તિ (4 ગુણ):</b> ભારતના નકશામાં દર્શાવો: (1) કાળી જમીનનો પ્રદેશ (2) ગીર રાષ્ટ્રીય ઉદ્યાન (3) ચા પકવતો પ્રદેશ (4) સુતરાઉ કાપડનું કેન્દ્ર અમદાવાદ. <span class='yr'>March 2024-26</span></li></ol>"
   ],
-  guj: [
+    guj: [
     "GSEB ધો.૧૦ ગુજરાતી - Full 80 Marks બોર્ડ પેપર (March 2026-27 Pattern)",
-    "<h4>વિભાગ - A & B (ગદ્ય અને પદ્ય વિભાગ - 40 ગુણ)</h4><ol>" +
-    "<li>'રેસનો ઘોડો' પાઠના લેખકનું નામ અને સાહિત્યપ્રકાર જણાવો. <span class='yr'>March 2024</span></li>" +
-    "<li>ગાંધીજીએ ચોરીની કબૂલાત પત્ર દ્વારા કેમ કરી? <span class='yr'>March 2023</span></li>" +
-    "<li>'ભૂખથીય ભૂંડી ભીખ' પાઠને આધારે કાળુની ખુમારી વર્ણવો. <span class='yr'>March 2025</span></li>" +
-    "<li>ડુંગરની પત્નીના મૃત્યુ પછી ડુંગરની મનોદશા વર્ણવો. <span class='yr'>March 2024</span></li>" +
-    "<li>'વૈષ્ણવજન' પદમાં નરસિંહ મહેતાએ સાચા વૈષ્ણવજનનાં કયાં લક્ષણો દર્શાવ્યાં છે? <span class='yr'>March 2023, 2026</span></li>" +
-    "<li>'શિકારીને' કાવ્યમાં કવિ પક્ષીનો શિકાર કરવાની ના શા માટે પાડે છે? <span class='yr'>March 2025</span></li></ol>" +
-    "<h4>વિભાગ - C & D (વ્યાકરણ અને લેખન વિભાગ - 40 ગુણ)</h4><ol>" +
-    "<li>સમાસ ઓળખાવો: 'રામલક્ષ્મણ', 'ગજાનન', 'પાપપુણ્ય', 'નવરાત્રિ' <span class='yr'>March 2025</span></li>" +
-    "<li>અલંકાર ઓળખાવો: 'દમયંતીનું મુખ તો જાણે પૂનમનો ચંદ્ર!' <span class='yr'>March 2024</span></li>" +
-    "<li>છંદ ઓળખાવો: 'અસત્યો માંહેથી પ્રભુ પરમ સત્યે તું લઈ જા' <span class='yr'>March 2026</span></li>" +
-    "<li><b>વિચાર વિસ્તાર (4 ગુણ):</b> 'નિશાન ચૂક માફ, નહિ માફ નીચું નિશાન.' <span class='yr'>March 2023</span></li>" +
-    "<li><b>અહેવાલ લેખન (4 ગુણ):</b> તમારી શાળામાં ઉજવાયેલા 'શિક્ષક દિન' નો અહેવાલ લખો. <span class='yr'>March 2025</span></li>" +
+    "<h4>વિભાગ - A (ગદ્ય વિભાગ - કુલ 20 ગુણ)</h4><ol>" +
+    "<li><b>જોડકાં જોડો (4 ગુણ):</b> (1) રેસનો ઘોડો — વર્ષા અડાલજા, (2) ભૂખથીય ભૂંડી ભીખ — પન્નાલાલ પટેલ, (3) ડાંગવનો અને... — મહેન્દ્રસિંહ પરમાર, (4) ગતિભંગ — મોહનલાલ પટેલ <span class='yr'>March 2024</span></li>" +
+    "<li><b>ખાલી જગ્યા પૂરો (4 ગુણ):</b> (i) ગાંધીજીએ ______ ની બીકથી ચોરી કરી હતી. (ii) ડુંગરની પત્નીનું નામ ______ હતું. <span class='yr'>March 2025</span></li>" +
+    "<li><b>એક વાક્યમાં જવાબ (2 ગુણ):</b> 'ચોપડાની ઇન્દ્રજાળ' પાઠના લેખકનું નામ જણાવો. <span class='yr'>March 2023</span></li>" +
+    "<li><b>ટૂંકમાં જવાબ (4 ગુણ):</b> અંકિતને તેના માતા-પિતાએ કેવા સંસ્કાર આપ્યા હતા? <span class='yr'>March 2024, 2026</span></li>" +
+    "<li><b>સવિસ્તર જવાબ (6 ગુણ):</b> 'ભૂખથીય ભૂંડી ભીખ' પાઠને આધારે કાળુની ખુમારી અને માનવતા વર્ણવો. <span class='yr'>March 2025</span></li></ol>" +
+    "<h4>વિભાગ - B (પદ્ય વિભાગ - કુલ 20 ગુણ)</h4><ol>" +
+    "<li><b>જોડકાં જોડો (4 ગુણ):</b> (1) વૈષ્ણવજન — નરસિંહ મહેતા, (2) શિકારીને — કલાપી, (3) માધવને દીઠો છે ક્યાંય? — હરીન્દ્ર દવે, (4) દીકરી — અશોક ચાવડા <span class='yr'>March 2024</span></li>" +
+    "<li><b>ખાલી જગ્યા પૂરો (4 ગુણ):</b> (i) 'વૈષ્ણવજન તો તેને રે કહીએ જે ______ જાણે રે.' (ii) 'દીકરી' કાવ્યનો સાહિત્યપ્રકાર ______ છે. <span class='yr'>March 2025</span></li>" +
+    "<li><b>ટૂંકમાં જવાબ (6 ગુણ):</b> 'શિકારીને' કાવ્યમાં કવિ પક્ષીનો શિકાર કરવાની ના શા માટે પાડે છે? <span class='yr'>March 2023, 2026</span></li>" +
+    "<li><b>સવિસ્તર જવાબ (6 ગુણ):</b> 'વૈષ્ણવજન' પદમાં દર્શાવેલા સાચા વૈષ્ણવજનનાં લક્ષણો તમારા શબ્દોમાં વર્ણવો. <span class='yr'>March 2024, 2026</span></li></ol>" +
+    "<h4>વિભાગ - C (વ્યાકરણ વિભાગ - કુલ 20 ગુણ)</h4><ol>" +
+    "<li><b>સાચી જોડણી (2 ગુણ):</b> પ્રતિષ્ઠા, જિજ્ઞાસા, આશીર્વાદ, પરિસ્થિતિ <span class='yr'>March 2024</span></li>" +
+    "<li><b>સંધિ જોડો/છોડો (2 ગુણ):</b> સૂર્ય + અસ્ત = સૂર્યાસ્ત | સ્વાગત = સુ + આગત <span class='yr'>March 2025</span></li>" +
+    "<li><b>સમાસ ઓળખાવો (2 ગુણ):</b> 'રામલક્ષ્મણ' (દ્વંદ્વ), 'ગજાનન' (બહુવ્રીહિ), 'નવરાત્રિ' (દ્વિગુ) <span class='yr'>March 2025, 2026</span></li>" +
+    "<li><b>અલંકાર ઓળખાવો (2 ગુણ):</b> 'દમયંતીનું મુખ તો જાણે પૂનમનો ચંદ્ર!' (ઉત્પ્રેક્ષા) <span class='yr'>March 2024</span></li>" +
+    "<li><b>છંદ ઓળખાવો (2 ગુણ):</b> 'અસત્યો માંહેથી પ્રભુ પરમ સત્યે તું લઈ જા' (શિખરિણી) <span class='yr'>March 2026</span></li>" +
+    "<li><b>રૂઢિપ્રયોગ અને કહેવત (4 ગુણ):</b> 'આંખમાં ઝળઝળિયાં આવવાં', 'ઘડિયાં લગ્ન લેવાવાં', 'મોરનાં ઈંડાં ચીતરવાં ન પડે' <span class='yr'>March 2023</span></li>" +
+    "<li><b>વાક્ય પરિવર્તન (6 ગુણ):</b> કર્તરિ, કર્મણિ, ભાવે અને પ્રેરક વાક્ય બનાવો. <span class='yr'>March 2025</span></li></ol>" +
+    "<h4>વિભાગ - D (અર્થગ્રહણ અને લેખન વિભાગ - કુલ 20 ગુણ)</h4><ol>" +
+    "<li><b>વિચાર વિસ્તાર (4 ગુણ):</b> 'નિશાન ચૂક માફ, નહિ માફ નીચું નિશાન.' અથવા 'સફળતા જિંદગીની, હસ્તરેખામાં નથી હોતી.' <span class='yr'>March 2023, 2026</span></li>" +
+    "<li><b>અહેવાલ લેખન (4 ગુણ):</b> તમારી શાળામાં ઉજવાયેલા 'શિક્ષક દિન' અથવા 'વૃક્ષારોપણ દિન' નો અહેવાલ લખો. <span class='yr'>March 2025</span></li>" +
+    "<li><b>સંક્ષેપીકરણ (4 ગુણ):</b> આપેલા ગદ્યખંડનો ત્રીજા ભાગમાં સંક્ષેપ કરી યોગ્ય શીર્ષક આપો. <span class='yr'>March 2024</span></li>" +
     "<li><b>નિબંધ લેખન (8 ગુણ):</b> (1) માતૃપ્રેમ (2) આજના યુગમાં મોબાઇલ અને ઇન્ટરનેટનું મહત્વ (3) વૃક્ષો વાવો, પર્યાવરણ બચાવો. <span class='yr'>March 2024, 2026</span></li></ol>"
   ],
   eng: [
     "GSEB Std 10 English (SL) - Full 80 Marks Board Paper (March 2026-27 Pattern)",
-    "<h4>Section - A & B (Prose & Poetry - 36 Marks)</h4><ol>" +
-    "<li>Write a short note on: <b>Tracks to Taj Nagar</b> OR <b>Anne Frank's Diary</b>. <span class='yr'>March 2024, 2026</span></li>" +
-    "<li>Write a short note on: <b>Muni and the American Tourist</b> OR <b>Palakkad's Public Library</b>. <span class='yr'>March 2025</span></li>" +
-    "<li>True or False: Dashrath Manjhi carved a path through the mountain in 22 years. <span class='yr'>March 2023</span></li>" +
-    "<li>Read the stanza from <i>'My Song'</i> and answer the questions. <span class='yr'>March 2024</span></li></ol>" +
-    "<h4>Section - C & D (Grammar & Writing - 44 Marks)</h4><ol>" +
-    "<li>Turn into Indirect Speech: Mother said to Het, 'Work hard for your board exams.' <span class='yr'>March 2025</span></li>" +
-    "<li>Change the Voice: The students solved all the MCQs easily. <span class='yr'>March 2024</span></li>" +
+    "<h4>Section - A (Prose Comprehension & Short Notes - 17 Marks)</h4><ol>" +
+    "<li><b>Read the extract & answer (10 Marks):</b> Extracts from <i>'Against the Odds'</i> (Tracks to Taj Nagar) and <i>'The Human Robot'</i>. <span class='yr'>March 2024</span></li>" +
+    "<li><b>Short Note (3 Marks):</b> Write a short note on <b>Anne Frank's Diary</b> OR <b>Muni and the American Tourist</b>. <span class='yr'>March 2024, 2026</span></li>" +
+    "<li><b>True or False (4 Marks):</b> (i) Dashrath Manjhi carved a path through the mountain in 22 years. (ii) Prem Chopra bought Ram Singh-070. <span class='yr'>March 2023, 2025</span></li></ol>" +
+    "<h4>Section - B (Poetry, Supplementary & Unseen Passage - 19 Marks)</h4><ol>" +
+    "<li><b>Poem Stanza (3 Marks):</b> Read the stanza from <i>'My Song'</i> or <i>'Pencil'</i> and answer the questions. <span class='yr'>March 2024</span></li>" +
+    "<li><b>Supplementary Reading (5 Marks):</b> Read the passage from <i>'Black Beauty'</i> and answer the questions. <span class='yr'>March 2025</span></li>" +
+    "<li><b>Unseen Passage & Data Interpretation (11 Marks):</b> Read the dialogue/chart and answer the questions. <span class='yr'>March 2026</span></li></ol>" +
+    "<h4>Section - C (Grammar & Language Functions - 18 Marks)</h4><ol>" +
+    "<li><b>Match the Language Functions (3 Marks):</b> <i>Describing Process, Expressing Niceties, Comparing Things</i>. <span class='yr'>March 2024</span></li>" +
+    "<li><b>Complete the Dialogue & Sentences (6 Marks):</b> Using proper functions (Showing Contrast, Purpose, Condition). <span class='yr'>March 2025</span></li>" +
+    "<li><b>Indirect Speech (3 Marks):</b> Mother said to Het, 'Work hard for your board exams.' <span class='yr'>March 2025, 2026</span></li>" +
+    "<li><b>Conjunctions & Editing (6 Marks):</b> Join sentences using (and, but, though, because) & Change the Voice. <span class='yr'>March 2024</span></li></ol>" +
+    "<h4>Section - D (Writing Section - 26 Marks)</h4><ol>" +
+    "<li><b>Paragraph / Essay Writing (7 Marks):</b> (1) My Favourite Teacher (2) Importance of Trees (3) Mobile Phone: A Boon or a Curse. <span class='yr'>March 2023, 2025</span></li>" +
     "<li><b>Email Writing (5 Marks):</b> Write an email to your friend inviting him/her to your birthday party. <span class='yr'>March 2024, 2026</span></li>" +
     "<li><b>Report Writing (5 Marks):</b> Write a report on 'Tree Plantation Day' celebrated in your school. <span class='yr'>March 2025</span></li>" +
-    "<li><b>Essay Writing (7 Marks):</b> (1) My Favourite Teacher (2) Importance of Trees (3) Mobile Phone: A Boon or a Curse. <span class='yr'>March 2023, 2025</span></li></ol>"
+    "<li><b>Picture Description (5 Marks):</b> Describe the given picture of a Garden / Railway Station in about 10 sentences. <span class='yr'>March 2024</span></li>" +
+    "<li><b>Application / Story Writing (4 Marks):</b> Write an application for the post of a Computer Teacher. <span class='yr'>March 2026</span></li></ol>"
   ],
+  
   cbse_m: [
     "CBSE Class 10 Mathematics - Full 80 Marks Board Paper (2026-27 Pattern)",
     "<h4>Section - A, B, C, D & E (80 Marks)</h4><ol>" +
