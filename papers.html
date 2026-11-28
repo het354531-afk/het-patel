@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Std 10 Board Papers & Blueprint | Het Patel</title>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at top, #111827, #060913);
+      color: #ffffff;
+      font-family: 'Poppins', 'Noto Sans Gujarati', sans-serif;
+      min-height: 100vh;
+      padding: 20px 14px 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .container { width: 100%; max-width: 720px; }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+    .back-btn {
+      text-decoration: none;
+      color: #00f2fe;
+      border: 1px solid #00f2fe;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      box-shadow: 0 0 10px rgba(0, 242, 254, 0.3);
+    }
+    .title-box { text-align: center; margin-bottom: 20px; }
+    .title-box h1 {
+      font-size: 1.45rem;
+      color: #00f2fe;
+      text-shadow: 0 0 12px rgba(0, 242, 254, 0.5);
+    }
+    .title-box p { font-size: 0.9rem; color: #9ca3af; margin-top: 5px; }
+    .tabs {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+    .tab-btn {
+      padding: 9px 22px;
+      border-radius: 25px;
+      border: 1px solid #374151;
+      background: #111827;
+      color: #d1d5db;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .tab-btn.active {
+      background: linear-gradient(90deg, #00f2fe, #4facfe);
+      color: #060913;
+      border-color: #00f2fe;
+      box-shadow: 0 0 15px rgba(0, 242, 254, 0.5);
+    }
+    .subject-card {
+      background: rgba(17, 24, 39, 0.85);
+      border: 1px solid rgba(0, 242, 254, 0.35);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 0 15px rgba(0, 242, 254, 0.12);
+    }
+    .subject-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      border-bottom: 1px solid #1f2937;
+      padding-bottom: 8px;
+    }
+    .subject-header h3 { font-size: 1.1rem; color: #38bdf8; }
+    .marks-badge {
+      background: rgba(16, 185, 129, 0.15);
+      color: #34d399;
+      padding: 3px 10px;
+      border-radius: 12px;
+      font-size: 0.78rem;
+      border: 1px solid #34d399;
+    }
+    .blueprint-info {
+      font-size: 0.86rem;
+      color: #d1d5db;
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .action-link {
+      text-decoration: none;
+      font-size: 0.82rem;
+      padding: 7px 13px;
+      border-radius: 10px;
+      font-weight: 600;
+      background: rgba(56, 189, 248, 0.12);
+      color: #38bdf8;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+    }
+    .action-link.imp {
+      background: rgba(245, 158, 11, 0.12);
+      color: #fbbf24;
+      border-color: rgba(245, 158, 11, 0.4);
+    }
+    .hidden { display: none; }
+  </style>
+  <script data-goatcounter="https://goatcounter.com" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <a href="index.html" class="back-btn">⬅ Home</a>
+      <span style="font-size:0.85rem; color:#9ca3af;">Het Patel Smart Edu</span>
+    </div>
+
+    <div class="title-box">
+      <h1>📄 Std 10 Board Papers & Blueprint</h1>
+      <p>નવી બોર્ડ બ્લુપ્રિન્ટ, ગુણભાર અને પ્રેક્ટિસ પેપર ઝોન</p>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchBoard('gseb', this)">GSEB (ગુજરાતી)</button>
+      <button class="tab-btn" onclick="switchBoard('cbse', this)">CBSE (English)</button>
+    </div>
+
+    <!-- GSEB SECTION -->
+    <div id="gseb-section">
+      <div class="subject-card">
+        <div class="subject-header">
+          <h3>📐 ગણિત (Basic & Standard)</h3>
+          <span class="marks-badge">80 Marks Blueprint</span>
+        </div>
+        <div class="blueprint-info">
+          • વિભાગ A (હેતુલક્ષી): 24 ગુણ | વિભાગ B: 18 ગુણ | વિભાગ C: 18 ગુણ | વિભાગ D: 20 ગુણ<br>
+          • મુખ્ય પ્રકરણો: આંકડાશાસ્ત્ર, સંભાવના, ત્રિકોણમિતિ, સમાંતર શ્રેણી, વર્તુળ.
+        </div>
+        <div class="btn-group">
+          <a href="quiz.html" class="action-link">🎯 24 Marks MCQ ટેસ્ટ</a>
+          <a href="revision.html" class="action-link imp">📘 બધા સૂત્રો & IMP</a>
+        </div>
+      </div>
+
+      <div class="subject-card">
+        <div class="subject-header">
+          <h3>🔬 વિજ્ઞાન (Science)</h3>
+          <span class="marks-badge">80 Marks Blueprint</span>
+        </div>
+        <div class="blueprint-info">
+          • વિભાગ A (હેતુલક્ષી): 24 ગુણ | વિભાગ B: 18 ગુણ | વિભાગ C: 18 ગુણ | વિભાગ D: 20 ગુણ<br>
+          • મુખ્ય પ્રકરણો: જૈવિક ક્રિયાઓ, પ્રકાશ, વિદ્યુત, રાસાયણિક પ્રક્રિયાઓ, એસિડ-બેઇઝ.
+        </div>
+        <div class="btn-group">
+          <a href="quiz.html" class="action-link">🎯 24 Marks MCQ ટેસ્ટ</a>
+          <a href="science-lab.html" class="action-link imp">🧪 ડિજિટલ pH લેબ</a>
+        </div>
+      </div>
+
+      <div class="subject-card">
+        <div class="subject-header">
+          <h3>🌍 સામાજિક વિજ્ઞાન (Social Science)</h3>
+          <span class="marks-badge">80 Marks Blueprint</span>
+        </div>
+        <div class="blueprint-info">
+          • વિભાગ A (હેતુલક્ષી): 24 ગુણ | વિભાગ B: 18 ગુણ | વિભાગ C: 18 ગુણ | વિભાગ D (નકશા સહિત): 20 ગુણ<br>
+          • નકશાપૂર્તિ (4 ગુણ) અને જોડકાં-ખરા ખોટાની ખાસ પ્રેક્ટિસ.
+        </div>
+        <div class="btn-group">
+          <a href="quiz.html" class="action-link">🎯 24 Marks MCQ ટેસ્ટ</a>
+          <a href="revision.html" class="action-link imp">📘 IMP પ્રશ્નો & નકશા</a>
+        </div>
+      </div>
+
+      <div class="subject-card">
+        <div class="subject-header">
+          <h3>📖 ગુજરાતી, અંગ્રેજી & સંસ્કૃત</h3>
+          <span class="marks-badge">80 Marks Each</span>
+        </div>
+        <div class="blueprint-info">
+          • વ્યાકરણ વિભાગ (16 થી 20 ગુણ), ગદ્ય-પદ્ય આધારિત પ્રશ્નો અને અર્થગ્રહણ/નિબંધ લેખન.<br>
+          • વ્યાકરણમાં પૂરા માર્ક્સ મેળવવા Revision Hub નો ઉપયોગ કરો.
+        </div>
+        <div class="btn-group">
+          <a href="quiz.html" class="action-link">🎯 વ્યાકરણ ક્વિઝ</a>
+          <a href="revision.html" class="action-link imp">📘 વ્યાકરણ & IMP નોટ્સ</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- CBSE SECTION -->
+    <div id="cbse-section" class="hidden">
+      <div class="subject-card">
+        <div class="subject-header">
+          <h3>📐 Mathematics (Standard & Basic)</h3>
+          <span class="marks-badge">80 Marks Pattern</span>
+        </div>
+        <div class="blueprint-info">
+          • Section A: 20 MCQs (20 Marks) | Section B: 5 VSA (10 Marks) | Section C: 6 SA (18 Marks) | Section D: 4 LA (20 Marks) | Section E: 3 Case-Based (12 Marks).
+        </div>
+        <div class="btn-group">
+          <a href="quiz.html" class="action-link">🎯 CBSE MCQ Practice</a>
+          <a href="revision.html" class="action-link imp">📘 Formula Sheet</a>
+        </div>
+      </div>
+
+      <div class="subject-card">
+        <div class="subject-header">
+          <h3>🔬 Science (Physics, Chem, Bio)</h3>
+          <span class="marks-badge">80 Marks Pattern</span>
+        </div>
+        <div class="blueprint-info">
+          • 50% Competency-Based Questions (MCQs, Assertion-Reason & Case Study) + Short & Long Answer Questions.
+        </div>
+        <div class="btn-group">
+          <a href="quiz.html" class="action-link">🎯 Competency MCQs</a>
+          <a href="science-lab.html" class="action-link imp">🧪 Virtual Science Lab</a>
+        </div>
+      </div>
+
+      <div class="subject-card">
+        <div class="subject-header">
+          <h3>🌍 Social Science & English</h3>
+          <span class="marks-badge">80 Marks Pattern</span>
+        </div>
+        <div class="blueprint-info">
+          • History, Geography, Civics, Economics (including 5 Marks Map Work) & English Grammar/Literature.
+        </div>
+        <div class="btn-group">
+          <a href="quiz.html" class="action-link">🎯 Chapter-wise Quiz</a>
+          <a href="revision.html" class="action-link imp">📘 Quick Revision</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function switchBoard(board, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      if (board === 'gseb') {
+        document.getElementById('gseb-section').classList.remove('hidden');
+        document.getElementById('cbse-section').classList.add('hidden');
+      } else {
+        document.getElementById('cbse-section').classList.remove('hidden');
+        document.getElementById('gseb-section').classList.add('hidden');
+      }
+    }
+  </script>
+</body>
+</html>
