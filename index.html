@@ -8,6 +8,10 @@
     <meta property="og:description" content="het AI, ધો.૧૦ સ્માર્ટ ક્વિઝ, રિવિઝન હબ, સાયન્સ લેબ, કાર્ડ મેકર અને ૪ મજેદાર ગેમ્સ!">
     <meta property="og:image" content="https://github.io">
     <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#00f2fe">
+<link rel="apple-touch-icon" href="icon.jpg">
+    
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Poppins', 'Noto Sans Gujarati', sans-serif; }
         body {
@@ -119,7 +123,12 @@
         
         <span class="hl-green">ધો.૧૦ સ્માર્ટ ક્વિઝ & રિવિઝન હબ</span>, <span class="hl-cyan">het AI</span>, <span class="hl-yellow">૪ મજેદાર ગેમ્સ</span> અને અમારી YouTube, Facebook & Instagram ચેનલની મુલાકાત લો!
     </div>
-
+<div style="text-align: center; width: 100%;">
+  <button id="installBtn" style="display:none; margin: 10px auto 16px; padding: 10px 22px; font-size: 0.95rem; font-weight: bold; color: #0a0e17; background: linear-gradient(90deg, #00f2fe, #4facfe); border: none; border-radius: 50px; cursor: pointer; box-shadow: 0 0 15px rgba(0, 242, 254, 0.6);">
+    📲 એપ ઇન્સ્ટોલ કરો (Install App)
+  </button>
+</div>
+    
     <div class="grid">
         <!-- લાઇન ૧ -->
         <a href="quiz.html" class="card c-green" data-goatcounter-click="click-std10-quiz">
@@ -207,5 +216,40 @@
     <div class="footer-badge">TAP ANY CARD TO EXPLORE ✨</div>
     <div class="school-tag">પ્રા.શાળા કુંભારી તલાવડી, બોરસદ</div>
 </div>
+    <script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js')
+        .then(reg => console.log('Smart Edu App Ready!'))
+        .catch(err => console.log('Error:', err));
+    });
+  }
+
+  let deferredPrompt;
+  const installBtn = document.getElementById('installBtn');
+
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    installBtn.style.display = 'inline-block';
+  });
+
+  installBtn.addEventListener('click', async () => {
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      const { outcome } = await deferredPrompt.userChoice;
+      if (outcome === 'accepted') {
+        installBtn.style.display = 'none';
+      }
+      deferredPrompt = null;
+    }
+  });
+
+  window.addEventListener('appinstalled', () => {
+    installBtn.style.display = 'none';
+  });
+    </script>
+    
+    
 </body>
 </html>
