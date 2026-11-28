@@ -301,4 +301,97 @@
         </div>
         <div class="btn-group">
           <button class="action-btn btn-paper" onclick="openPaper('cbse_maths')">📄 CBSE Sample Paper (80M)</button>
-          
+                 <a href="quiz.html" class="action-btn btn-quiz">🎯 CBSE Quiz</a>
+          <a href="revision.html" class="action-btn btn-imp">📘 Formulas</a>
+        </div>
+      </div>
+
+      <div class="subject-card">
+        <div class="subject-header">
+          <h3>🔬 Science (Physics, Chem, Bio)</h3>
+          <span class="marks-badge">80 Marks Pattern</span>
+        </div>
+        <div class="blueprint-info">
+          • 50% Competency-Based Questions (MCQs, Assertion-Reason & Case Study) + Short & Long Answer Questions.
+        </div>
+        <div class="btn-group">
+          <button class="action-btn btn-paper" onclick="openPaper('cbse_sci')">📄 CBSE Sample Paper (80M)</button>
+          <a href="quiz.html" class="action-btn btn-quiz">🎯 Competency MCQs</a>
+          <a href="science-lab.html" class="action-btn btn-imp">🧪 Science Lab</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="paperModal" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="modalTitle">Board Model Paper</h2>
+        <div class="modal-actions">
+          <button class="print-btn" onclick="window.print()">🖨️ Print / PDF</button>
+          <button class="close-btn" onclick="closePaper()">✖ બંધ કરો</button>
+        </div>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    function switchBoard(board, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      if (board === 'gseb') {
+        document.getElementById('gseb-section').classList.remove('hidden');
+        document.getElementById('cbse-section').classList.add('hidden');
+      } else {
+        document.getElementById('cbse-section').classList.remove('hidden');
+        document.getElementById('gseb-section').classList.add('hidden');
+      }
+    }
+
+    const papersData = {
+      gseb_maths: {
+        title: "GSEB ધો.૧૦ ગણિત - બોર્ડ IMP મોડેલ પેપર (80 ગુણ)",
+        content: "<div class='sec-title'>વિભાગ - A (24 ગુણ)</div><ol class='q-list'><li>ગુ.સા.અ. (12, 15, 21) = ______</li><li>દ્વિઘાત બહુપદી x² - 5x + 6 ના શૂન્યોનો સરવાળો ______ થાય.</li><li>sin 30° + cos 60° = 1 (ખરું કે ખોટું?)</li><li>ચોક્કસ ઘટનાની સંભાવના ______ હોય છે.</li><li>સમાંતર શ્રેણી 2, 7, 12, ... નું 10મું પદ શોધો.</li></ol><div class='sec-title'>વિભાગ - B (18 ગુણ - 2 ગુણના પ્રશ્નો)</div><ol class='q-list'><li>96 અને 404 નો ગુ.સા.અ. અને લ.સા.અ. શોધો.</li><li>દ્વિઘાત બહુપદી x² + 7x + 10 ના શૂન્યો શોધો.</li><li>બિંદુઓ (2, 3) અને (4, 1) વચ્ચેનું અંતર શોધો.</li><li>કિંમત શોધો: 2 tan² 45° + cos² 30° - sin² 60°</li></ol><div class='sec-title'>વિભાગ - C (18 ગુણ - 3 ગુણના પ્રશ્નો)</div><ol class='q-list'><li>આદેશની રીતે ઉકેલ શોધો: x + y = 14 અને x - y = 4</li><li>સાબિત કરો કે √5 અસંમેય સંખ્યા છે.</li><li>સાબિત કરો કે વર્તુળની બહારના બિંદુમાંથી દોરેલા સ્પર્શકોની લંબાઈ સમાન હોય છે.</li></ol><div class='sec-title'>વિભાગ - D (20 ગુણ - 4 ગુણના પ્રશ્નો)</div><ol class='q-list'><li><b>થેલ્સનો પ્રમેય (પ્રમેય 6.1)</b> લખો અને સાબિત કરો.</li><li>આપેલ આવૃત્તિ વિતરણનો મધ્યક અને બહુલક શોધો.</li><li>1.5 મીટર ઊંચો નિરીક્ષક ચીમનીથી 28.5 મીટર દૂર ઊભો છે અને ઉત્સેધકોણ 45° છે, તો ચીમનીની ઊંચાઈ શોધો.</li></ol>"
+      },
+      gseb_sci: {
+        title: "GSEB ધો.૧૦ વિજ્ઞાન - બોર્ડ IMP મોડેલ પેપર (80 ગુણ)",
+        content: "<div class='sec-title'>વિભાગ - A (24 ગુણ)</div><ol class='q-list'><li>શુદ્ધ પાણીનું pH મૂલ્ય ______ હોય છે.</li><li>વિદ્યુત પ્રવાહનો SI એકમ ______ છે.</li><li>વાહનોમાં પાછળનું દ્રશ્ય જોવા કયો અરીસો વપરાય છે?</li><li>લોખંડને કાટ લાગતો અટકાવવા કઈ ધાતુનું પડ ચઢાવવામાં આવે છે?</li></ol><div class='sec-title'>વિભાગ - B (18 ગુણ)</div><ol class='q-list'><li>ઉષ્માક્ષેપક અને ઉષ્માશોષક પ્રક્રિયા ઉદાહરણ સહિત સમજાવો.</li><li>ધમની અને શિરા વચ્ચેના બે મુખ્ય તફાવત લખો.</li><li>પ્રકાશના પરાવર્તનના નિયમો લખો.</li><li>ઓહ્મનો નિયમ લખો.</li></ol><div class='sec-title'>વિભાગ - C (18 ગુણ)</div><ol class='q-list'><li>વિરંજન પાઉડરની બનાવટ અને ત્રણ ઉપયોગો લખો.</li><li>તારાઓ કેમ ટમટમે છે? વૈજ્ઞાનિક કારણ આપો.</li><li>અવરોધોના શ્રેણી જોડાણ માટે સમતુલ્ય અવરોધનું સૂત્ર તારવો.</li></ol><div class='sec-title'>વિભાગ - D (20 ગુણ)</div><ol class='q-list'><li>મનુષ્યના પાચનતંત્રની આકૃતિ દોરી પાચનની ક્રિયા સમજાવો.</li><li>સાબુની સફાઈ ક્રિયાવિધિ (મિસેલ રચના) સમજાવો.</li><li>માનવ આંખની લઘુદ્રષ્ટિની ખામી અને તેનું નિવારણ સમજાવો.</li></ol>"
+      },
+      gseb_ss: {
+        title: "GSEB ધો.૧૦ સામાજિક વિજ્ઞાન - બોર્ડ IMP મોડેલ પેપર (80 ગુણ)",
+        content: "<div class='sec-title'>વિભાગ - A (24 ગુણ)</div><ol class='q-list'><li>ભારતનો સૌથી પ્રાચીન ગ્રંથ કયો છે?</li><li>કાજીરંગા રાષ્ટ્રીય ઉદ્યાન કયા રાજ્યમાં આવેલું છે?</li><li>વિશ્વ વ્યાપાર સંગઠન (WTO) નું વડું મથક ક્યાં છે?</li></ol><div class='sec-title'>વિભાગ - B & C (36 ગુણ)</div><ol class='q-list'><li>લોથલ ભારતનું અગત્યનું બંદર હતું — સમજાવો.</li><li>જમીન ધોવાણ અટકાવવાના ઉપાયો જણાવો.</li><li>મોહેં-જો-દડોની નગરરચના વર્ણવો.</li><li>ગ્રાહક સુરક્ષાના અધિકારો સમજાવો.</li></ol><div class='sec-title'>વિભાગ - D (20 ગુણ + નકશાપૂર્તિ)</div><ol class='q-list'><li>પ્રાચીન ભારતનું વાસ્તુશાસ્ત્રમાં પ્રદાન વર્ણવો.</li><li>ગરીબી નિવારણ માટેના સરકારી કાર્યક્રમો જણાવો.</li><li><b>નકશાપૂર્તિ (4 ગુણ):</b> કાળી જમીન, ગીર રાષ્ટ્રીય ઉદ્યાન, ચા પકવતો પ્રદેશ, અમદાવાદ.</li></ol>"
+      },
+      gseb_guj: {
+        title: "GSEB ધો.૧૦ ગુજરાતી - બોર્ડ IMP મોડેલ પેપર (80 ગુણ)",
+        content: "<div class='sec-title'>વિભાગ - A & B (ગદ્ય-પદ્ય - 40 ગુણ)</div><ol class='q-list'><li>'રેસનો ઘોડો' પાઠના લેખક અને સાહિત્યપ્રકાર જણાવો.</li><li>'ભૂખથીય ભૂંડી ભીખ' પાઠને આધારે કાળુની ખુમારી વર્ણવો.</li><li>'વૈષ્ણવજન' પદમાં દર્શાવેલા સાચા વૈષ્ણવજનનાં લક્ષણો લખો.</li></ol><div class='sec-title'>વિભાગ - C & D (વ્યાકરણ અને લેખન - 40 ગુણ)</div><ol class='q-list'><li>સમાસ ઓળખાવો: 'રામલક્ષ્મણ', 'ગજાનન'</li><li>અલંકાર ઓળખાવો: 'દમયંતીનું મુખ તો જાણે પૂનમનો ચંદ્ર!'</li><li><b>નિબંધ (8 ગુણ):</b> માતૃપ્રેમ / આજના યુગમાં મોબાઇલનું મહત્વ.</li></ol>"
+      },
+      gseb_eng: {
+        title: "GSEB Std 10 English (SL) - Board IMP Model Paper (80 Marks)",
+        content: "<div class='sec-title'>Section - A & B (Prose & Poetry - 36 Marks)</div><ol class='q-list'><li>Write a short note on: <b>Tracks to Taj Nagar</b> OR <b>Anne Frank's Diary</b>.</li><li>Read the stanza from <i>'My Song'</i> and answer the questions.</li></ol><div class='sec-title'>Section - C & D (Grammar & Writing - 44 Marks)</div><ol class='q-list'><li>Turn into Indirect Speech: Mother said to Het, 'Work hard for your board exams.'</li><li><b>Essay (7 Marks):</b> My Favourite Teacher / Importance of Trees.</li><li><b>Email Writing (5 Marks):</b> Invite your friend to your birthday party.</li></ol>"
+      },
+      cbse_maths: {
+        title: "CBSE Class 10 Mathematics - Sample Paper (80 Marks)",
+        content: "<div class='sec-title'>Section - A & B (30 Marks)</div><ol class='q-list'><li>If HCF(306, 657) = 9, find LCM(306, 657).</li><li>Prove that 3 + 2√5 is irrational.</li><li>Find the zeroes of 6x² - 3 - 7x.</li></ol><div class='sec-title'>Section - C, D & E (50 Marks)</div><ol class='q-list'><li>State and prove Basic Proportionality Theorem (Thales Theorem).</li><li>Prove that lengths of tangents drawn from an external point to a circle are equal.</li><li>Case Study based on Arithmetic Progression & Trigonometry.</li></ol>"
+      },
+      cbse_sci: {
+        title: "CBSE Class 10 Science - Sample Paper (80 Marks)",
+        content: "<div class='sec-title'>Section - A & B (32 Marks)</div><ol class='q-list'><li>What is an endothermic reaction? Give an example.</li><li>Draw a neat labelled diagram of a Nephron.</li><li>State Fleming's Left-Hand Rule.</li></ol><div class='sec-title'>Section - C, D & E (48 Marks)</div><ol class='q-list'><li>Why do stars twinkle while planets do not?</li><li>Explain the cleansing action of soaps with micelle diagram.</li><li>Case Study on Heredity & Mendel's Monohybrid Cross.</li></ol>"
+      }
+    };
+
+    function openPaper(key) {
+      const data = papersData[key];
+      if (!data) return;
+      document.getElementById('modalTitle').innerText = data.title;
+      document.getElementById('modalBody').innerHTML = data.content;
+      document.getElementById('paperModal').classList.remove('hidden');
+    }
+
+    function closePaper() {
+      document.getElementById('paperModal').classList.add('hidden');
+    }
+  </script>
+</body>
+</html>
+
