@@ -217,8 +217,8 @@
   <script>
     function openP(k) {
       const source = (typeof fullPapers !== 'undefined' && fullPapers[k]) ? fullPapers[k] : data[k];
-      document.getElementById('pTitle').innerText = source;
-      document.getElementById('pContent').innerHTML = source;
+      document.getElementById('pTitle').innerText = source.at(0);
+      document.getElementById('pContent').innerHTML = source.at(1);
       const box = document.getElementById('paperBox');
       box.style.display = 'block';
       box.scrollIntoView({ behavior: 'smooth' });
