@@ -203,13 +203,14 @@
       ]
     };
 
-    function openP(k) {
-      document.getElementById('pTitle').innerText = data[k];
-      document.getElementById('pContent').innerHTML = data[k];
+          function openP(k) {
+      document.getElementById('pTitle').innerText = data[k][0];
+      document.getElementById('pContent').innerHTML = data[k][1];
       const box = document.getElementById('paperBox');
       box.style.display = 'block';
       box.scrollIntoView({ behavior: 'smooth' });
-    }
+          }
+    
   </script>
 </body>
 </html>
