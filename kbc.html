@@ -65,31 +65,23 @@
       <a href="index.html" class="btn-sm">⬅ Home</a>
       <button class="btn-sm" id="voiceToggle" onclick="toggleVoice()">🔊 હોસ્ટ અવાજ: ON</button>
     </div>
-
     <div class="title">🏆 કોણ બનેગા સ્માર્ટ સ્કોલર (KBC)</div>
-
     <div class="status-bar">
       <span class="prize" id="prizeTxt">પડાવ: 1,000 Points</span>
       <span class="timer" id="timerTxt">⏱ 30s</span>
     </div>
-
     <div class="lifelines">
       <button class="life-btn" id="life50" onclick="use5050()">⚖️ 50-50</button>
       <button class="life-btn" id="lifePoll" onclick="usePoll()">📊 Audience Poll</button>
       <button class="life-btn" id="lifeFlip" onclick="useFlip()">🔄 Flip</button>
     </div>
-
     <div class="q-box" id="qText">નમસ્કાર! રમત શરૂ કરવા નીચેના બટન પર ક્લિક કરો.</div>
-
     <div class="options" id="optBox"></div>
-
     <div class="poll-box" id="pollBox"></div>
     <div class="msg-box" id="msgBox"></div>
-
     <button class="start-btn" id="startBtn" onclick="startGame()">🎮 રમત શરૂ કરો (Start Game)</button>
   </div>
-
-  <script>
+    <script>
     let voiceOn = true;
     let qIdx = 0;
     let timer = 30;
@@ -115,7 +107,7 @@
       { q: "ભારતના બંધારણના ઘડવૈયા તરીકે કોણ ઓળખાય છે?", o: ["સરદાર પટેલ", "જવાહરલાલ નેહરુ", "ડૉ. બી. આર. આંબેડકર", "રાજેન્દ્ર પ્રસાદ"], a: 2 }
     ];
 
-        const extraQ = { q: "ગીર રાષ્ટ્રીય ઉદ્યાન કયા પ્રાણી માટે જાણીતું છે?", o: ["વાઘ", "એશિયાટિક સિંહ", "હાથી", "દીપડો"], a: 1 };
+    const extraQ = { q: "ગીર રાષ્ટ્રીય ઉદ્યાન કયા પ્રાણી માટે જાણીતું છે?", o: ["વાઘ", "એશિયાટિક સિંહ", "હાથી", "દીપડો"], a: 1 };
 
     function speakHost(text) {
       if (!voiceOn || !('speechSynthesis' in window)) return;
@@ -135,30 +127,7 @@
       window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
       window.speechSynthesis.getVoices();
     }
-
-    function playTone(freq, dur) {
-      try {
-        const ctx = new (window.AudioContext || window.webkitAudioContext)();
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.frequency.value = freq;
-        osc.type = 'triangle';
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start();
-        gain.gain.exponentialRampToValueAtTime(0.00001, ctx.currentTime + dur);
-        osc.stop(ctx.currentTime + dur);
-      } catch(e) {}
-    }
-
-    function toggleVoice() {
-      voiceOn = !voiceOn;
-      if (!voiceOn && 'speechSynthesis' in window) window.speechSynthesis.cancel();
-      document.getElementById('voiceToggle').innerText = voiceOn ? '🔊 હોસ્ટ અવાજ: ON' : '🔇 હોસ્ટ અવાજ: OFF';
-    }
-
-    function startGame() {
-      
+          function playTone(freq, dur) {
       try {
         const ctx = new (window.AudioContext || window.webkitAudioContext)();
         const osc = ctx.createOscillator();
@@ -192,19 +161,19 @@
       locked = false;
       document.getElementById('pollBox').style.display = 'none';
       document.getElementById('msgBox').innerText = "";
-      const item = questions.at(qIdx);
-      document.getElementById('prizeTxt').innerText = `પ્રશ્ન ${qIdx + 1}/15 | ${prizes.at(qIdx)} Points`;
+      const item = questions[qIdx];
+      document.getElementById('prizeTxt').innerText = `પ્રશ્ન ${qIdx + 1}/15 | ${prizes[qIdx]} Points`;
       document.getElementById('qText').innerText = item.q;
 
       const labels = ['A', 'B', 'C', 'D'];
       let html = '';
       item.o.forEach((opt, i) => {
-        html += `<button class="opt-btn" id="opt${i}" onclick="selectOpt(${i})"><span>${labels.at(i)}:</span> ${opt}</button>`;
+        html += `<button class="opt-btn" id="opt${i}" onclick="selectOpt(${i})"><span>${labels[i]}:</span> ${opt}</button>`;
       });
       document.getElementById('optBox').innerHTML = html;
 
       const intro = isFirst ? "નમસ્કાર દેવીઓ અને સજ્જનો! સ્વાગત છે તમારું સ્માર્ટ KBC માં. આ રહ્યો પહેલો પ્રશ્ન: " : "આગળનો પ્રશ્ન: ";
-      speakHost(`${intro} ${item.q} ... ઓપ્શન A: ${item.o.at(0)} ... ઓપ્શન B: ${item.o.at(1)} ... ઓપ્શન C: ${item.o.at(2)} ... ઓપ્શન D: ${item.o.at(3)}`);
+      speakHost(`${intro} ${item.q} ... ઓપ્શન A: ${item.o[0]} ... ઓપ્શન B: ${item.o[1]} ... ઓપ્શન C: ${item.o[2]} ... ઓપ્શન D: ${item.o[3]}`);
 
       clearInterval(interval);
       timer = 30;
@@ -230,12 +199,12 @@
       speakHost("કમ્પ્યુટર જી, આ જવાબ ને લૉક કરવામાં આવે.");
 
       setTimeout(() => {
-        const correctIdx = questions.at(qIdx).a;
+        const correctIdx = questions[qIdx].a;
         if (idx === correctIdx) {
           btn.classList.remove('lock');
-              btn.classList.add('correct');
+          btn.classList.add('correct');
           playTone(660, 0.6);
-          document.getElementById('msgBox').innerText = `🎉 અદ્ભુત! એકદમ સાચો જવાબ! (${prizes.at(qIdx)} Points)`;
+          document.getElementById('msgBox').innerText = `🎉 અદ્ભુત! એકદમ સાચો જવાબ! (${prizes[qIdx]} Points)`;
           speakHost("ક્યા બાત હૈ! એકદમ સાચો જવાબ!");
           setTimeout(() => {
             qIdx++;
@@ -271,7 +240,7 @@
       if (locked) return;
       document.getElementById('life50').disabled = true;
       speakHost("લાઈફલાઈન ફિફ્ટી ફિફ્ટી નો ઉપયોગ કરવામાં આવ્યો છે.");
-      const ans = questions.at(qIdx).a;
+      const ans = questions[qIdx].a;
       let removed = 0;
       for (let i = 0; i < 4; i++) {
         if (i !== ans && removed < 2) {
@@ -286,10 +255,10 @@
       document.getElementById('lifePoll').disabled = true;
       speakHost("ઓડિયન્સ પોલ મુજબ જનતાનો જવાબ તમારી સ્ક્રીન પર છે.");
       const labels = ['A', 'B', 'C', 'D'];
-      const ans = questions.at(qIdx).a;
+      const ans = questions[qIdx].a;
       const box = document.getElementById('pollBox');
       box.style.display = 'block';
-      box.innerHTML = `📊 <b>Audience Poll Result:</b> વિકલ્પ <b>${labels.at(ans)}</b> ને સૌથી વધુ <b>74%</b> વોટ મળ્યા છે!`;
+      box.innerHTML = `📊 <b>Audience Poll Result:</b> વિકલ્પ <b>${labels[ans]}</b> ને સૌથી વધુ <b>74%</b> વોટ મળ્યા છે!`;
     }
 
     function useFlip() {
