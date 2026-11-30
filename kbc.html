@@ -109,8 +109,11 @@
 
     const extraQ = { q: "ગીર રાષ્ટ્રીય ઉદ્યાન કયા પ્રાણી માટે જાણીતું છે?", o: ["વાઘ", "એશિયાટિક સિંહ", "હાથી", "દીપડો"], a: 1 };
 
-    function speakHost(text) {
-      if (!voiceOn || !('speechSynthesis' in window)) return;
+        function speakHost(text, onEndCallback = null) {
+      if (!voiceOn || !('speechSynthesis' in window)) {
+        if (onEndCallback) setTimeout(onEndCallback, 1200);
+        return;
+      }
       window.speechSynthesis.cancel();
       const cleanText = text.replace(/[\u{1F600}-\u{1F6FF}|\u{2600}-\u{26FF}|\u{2700}-\u{27BF}|\u{1F900}-\u{1F9FF}|\u{1F300}-\u{1F5FF}]/gu, '');
       const u = new SpeechSynthesisUtterance(cleanText);
@@ -120,8 +123,17 @@
       if (guVoice) u.voice = guVoice;
       u.pitch = 0.96;
       u.rate = 0.92;
+
+      if (onEndCallback) {
+        let done = false;
+        const nextStep = () => { if (!done) { done = true; onEndCallback(); } };
+        u.onend = () => setTimeout(nextStep, 400);
+        setTimeout(nextStep, 4500);
+      }
+
       window.speechSynthesis.speak(u);
-    }
+        }
+      
 
     if ('speechSynthesis' in window) {
       window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
