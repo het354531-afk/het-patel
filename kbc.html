@@ -208,17 +208,14 @@
       btn.classList.add('lock');
       playTone(440, 0.4);
       document.getElementById('msgBox').innerText = "🔒 જવાબ લૉક કરવામાં આવ્યો છે...";
-      speakHost("કમ્પ્યુટર જી, આ જવાબ ને લૉક કરવામાં આવે.");
-
-      setTimeout(() => {
+          speakHost("કમ્પ્યુટર જી, આ જવાબ ને લૉક કરવામાં આવે.", () => {
         const correctIdx = questions[qIdx].a;
         if (idx === correctIdx) {
           btn.classList.remove('lock');
           btn.classList.add('correct');
           playTone(660, 0.6);
           document.getElementById('msgBox').innerText = `🎉 અદ્ભુત! એકદમ સાચો જવાબ! (${prizes[qIdx]} Points)`;
-          speakHost("ક્યા બાત હૈ! એકદમ સાચો જવાબ!");
-          setTimeout(() => {
+          speakHost("ક્યા બાત હૈ! એકદમ સાચો જવાબ!", () => {
             qIdx++;
             if (qIdx < questions.length) {
               loadQ(false);
@@ -229,7 +226,7 @@
               document.getElementById('startBtn').style.display = 'block';
               speakHost("અભિનંદન! તમે સાત કરોડ પોઈન્ટ્સ જીતી ગયા છો!");
             }
-          }, 3400);
+          });
         } else {
           btn.classList.remove('lock');
           btn.classList.add('wrong');
@@ -237,8 +234,9 @@
           playTone(200, 0.7);
           gameOver("ઓહ! અફસોસ, આ જવાબ ખોટો છે!");
         }
-      }, 2500);
+      });
     }
+      
 
     function gameOver(msg) {
       locked = true;
