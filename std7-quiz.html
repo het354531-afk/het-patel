@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Std 7 Smart Quiz | Het Patel</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: radial-gradient(circle at top, #0f172a, #020617); color: #fff; font-family: sans-serif; min-height: 100vh; padding: 14px; }
+    .container { max-width: 680px; margin: auto; }
+    .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .btn-back { background: #1e293b; color: #38bdf8; border: 1px solid #38bdf8; padding: 6px 14px; border-radius: 20px; text-decoration: none; font-size: 0.85rem; font-weight: bold; }
+    .header { text-align: center; margin-bottom: 14px; }
+    .header h1 { color: #38bdf8; font-size: 1.4rem; text-shadow: 0 0 12px rgba(56,189,248,0.5); }
+    .controls { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; background: rgba(30,41,59,0.8); padding: 12px; border-radius: 14px; border: 1px solid #334155; margin-bottom: 14px; }
+    .full { grid-column: span 2; }
+    select, button.start { width: 100%; padding: 10px; border-radius: 10px; border: 1px solid #38bdf8; background: #0f172a; color: #fff; font-size: 0.95rem; }
+    button.start { background: linear-gradient(90deg, #38bdf8, #818cf8); color: #000; font-weight: bold; border: none; cursor: pointer; }
+    .q-card { background: #1e293b; border: 1.5px solid #38bdf8; border-radius: 16px; padding: 16px; display: none; }
+    .q-meta { display: flex; justify-content: space-between; color: #fbbf24; font-size: 0.88rem; margin-bottom: 10px; font-weight: bold; }
+    .q-text { font-size: 1.08rem; line-height: 1.5; margin-bottom: 14px; }
+    .opt { display: block; width: 100%; text-align: left; background: #0f172a; color: #fff; border: 1px solid #475569; padding: 11px 14px; border-radius: 12px; margin-bottom: 8px; font-size: 0.95rem; cursor: pointer; }
+    .opt.correct { background: #10b981; color: #000; font-weight: bold; border-color: #34d399; }
+    .opt.wrong { background: #ef4444; color: #fff; border-color: #f87171; }
+    .exp { display: none; background: rgba(56,189,248,0.12); border-left: 3px solid #38bdf8; padding: 10px; margin-top: 10px; font-size: 0.9rem; color: #e2e8f0; border-radius: 6px; }
+    .next-btn { display: none; width: 100%; background: #fbbf24; color: #000; border: none; padding: 11px; border-radius: 12px; font-weight: bold; font-size: 1rem; margin-top: 12px; cursor: pointer; }
+    .result-box { display: none; text-align: center; background: #1e293b; border: 2px solid #fbbf24; border-radius: 16px; padding: 20px; }
+  </style>
+  <script data-goatcounter="https://goatcounter.com" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+  <div class="container">
+    <div class="top-bar">
+      <a href="index.html" class="btn-back">⬅ Home</a>
+      <span style="color:#34d399; font-size:0.85rem; font-weight:bold;">Std 7 • GSEB & CBSE</span>
+    </div>
+    <div class="header"><h1>🎓 Std 7 Smart Quiz Hub</h1></div>
+    <div class="controls">
+      <select id="boardSel" onchange="updateChapters()">
+        <option value="GSEB">GSEB (ગુજરાતી માધ્યમ)</option>
+        <option value="CBSE">CBSE (English Medium)</option>
+      </select>
+      <select id="subSel" onchange="updateChapters()">
+        <option value="Science">વિજ્ઞાન (Science)</option>
+      </select>
+      <select id="chapSel" class="full"></select>
+      <button class="start full" onclick="startQuiz()">🚀 ક્વિઝ શરૂ કરો (15 MCQs)</button>
+    </div>
+    <div class="q-card" id="quizBox">
+      <div class="q-meta"><span id="qCount">પ્રશ્ન 1/15</span><span id="scoreTxt">સ્કોર: 0</span></div>
+      <div class="q-text" id="qText"></div>
+      <div id="optList"></div>
+      <div class="exp" id="expBox"></div>
+      <button class="next-btn" id="nextBtn" onclick="nextQ()">આગળનો પ્રશ્ન ➡</button>
+    </div>
+    <div class="result-box" id="resBox"></div>
+  </div>
+    <script>
+    const quizData = {
+      GSEB: {
+        Science: {
+          "પ્રકરણ ૧: વનસ્પતિમાં પોષણ": [
+            { q: "લીલી વનસ્પતિ પોતાનો ખોરાક જાતે બનાવે છે તેથી તેને શું કહેવાય છે?", o: ["પરાવલંબી", "સ્વાવલંબી", "મૃતોપજીવી", "પરોપજીવી"], a: 1, e: "લીલી વનસ્પતિ પ્રકાશસંશ્લેષણ દ્વારા પોતાનો ખોરાક જાતે બનાવે છે." },
+            { q: "પર્ણમાં આવેલા લીલા રંજકદ્રવ્યને શું કહે છે?", o: ["હરિતદ્રવ્ય", "હિમોગ્લોબિન", "ઝાયલમ", "ફ્લોએમ"], a: 0, e: "હરિતદ્રવ્ય (ક્લોરોફિલ) સૂર્યઊર્જાનું શોષણ કરવામાં મદદ કરે છે." },
+            { q: "પર્ણની સપાટી પર આવેલા નાના છિદ્રોને શું કહે છે?", o: ["મૂળરોમ", "પર્ણરંધ્ર", "વાહિની", "પર્ણદંડ"], a: 1, e: "પર્ણરંધ્ર દ્વારા વાયુઓની આપ-લે થાય છે." },
+            { q: "પ્રકાશસંશ્લેષણની ક્રિયામાં કયો વાયુ મુક્ત થાય છે?", o: ["કાર્બન ડાયૉક્સાઇડ", "નાઇટ્રોજન", "ઑક્સિજન", "હાઇડ્રોજન"], a: 2, e: "વનસ્પતિ CO2 લે છે અને ઑક્સિજન મુક્ત કરે છે." },
+            { q: "નીચેનામાંથી કઈ વનસ્પતિ પરોપજીવી છે?", o: ["કળશપર્ણ", "અમરવેલ", "તુલસી", "લીમડો"], a: 1, e: "અમરવેલ યજમાન વૃક્ષ પરથી તૈયાર ખોરાક મેળવે છે." },
+            { q: "કઈ વનસ્પતિ કીટકોનો આહાર કરે છે?", o: ["અમરવેલ", "કળશપર્ણ", "બિલાડીનો ટોપ", "જાસૂદ"], a: 1, e: "કળશપર્ણ (Pitcher Plant) કીટાહારી વનસ્પતિ છે." },
+            { q: "મૃત અને સડી ગયેલા પદાર્થોમાંથી પોષણ મેળવતી વનસ્પતિને શું કહે છે?", o: ["સ્વાવલંબી", "મૃતોપજીવી", "પરોપજીવી", "કીટાહારી"], a: 1, e: "ફૂગ અને બિલાડીનો ટોપ મૃતોપજીવી પોષણ ધરાવે છે." },
+            { q: "લાઇકેનમાં કયા બે સજીવોનું સહજીવન જોવા મળે છે?", o: ["લીલ અને ફૂગ", "ફૂગ અને બેક્ટેરિયા", "લીલ અને અમરવેલ", "મૂળ અને કીટક"], a: 0, e: "લીલ ખોરાક આપે છે અને ફૂગ પાણી-ખનિજ આપે છે." },
+            { q: "કઠોળ વર્ગની વનસ્પતિના મૂળમાં કયા બેક્ટેરિયા રહેલા હોય છે?", o: ["લેક્ટોબેસિલસ", "રાઇઝોબિયમ", "અમીબા", "યીસ્ટ"], a: 1, e: "રાઇઝોબિયમ વાતાવરણના નાઇટ્રોજનનું સ્થાપન કરે છે." },
+            { q: "પ્રકાશસંશ્લેષણ માટે ઊર્જાનો મુખ્ય સ્ત્રોત કયો છે?", o: ["ચંદ્ર", "સૂર્ય", "પવન", "જમીન"], a: 1, e: "સૂર્યપ્રકાશ વિના પ્રકાશસંશ્લેષણ શક્ય નથી." },
+            { q: "પર્ણમાં સ્ટાર્ચની હાજરી તપાસવા કયું દ્રાવણ વપરાય છે?", o: ["આયોડિન", "કોસ્ટિક સોડા", "મીઠું", "લીંબુનો રસ"], a: 0, e: "આયોડિનના ટીપાં નાખતા સ્ટાર્ચ ભૂરો-કાળો રંગ આપે છે." },
+            { q: "પ્રકાશસંશ્લેષણ દ્વારા મુખ્યત્વે શું બને છે?", o: ["પ્રોટીન", "કાર્બોદિત (સ્ટાર્ચ)", "ચરબી", "વિટામિન"], a: 1, e: "વનસ્પતિ કાર્બોદિત સ્વરૂપે ખોરાક સંશ્લેષિત કરે છે." },
+            { q: "બિલાડીનો ટોપ (મશરૂમ) એ શું છે?", o: ["લીલ", "ફૂગ", "બેક્ટેરિયા", "પરોપજીવી"], a: 1, e: "મશરૂમ એક પ્રકારની મૃતોપજીવી ફૂગ છે." },
+            { q: "રક્ષક કોષો ક્યાં આવેલા હોય છે?", o: ["મૂળમાં", "પર્ણરંધ્રની આસપાસ", "પ્રકાંડમાં", "પુષ્પમાં"], a: 1, e: "રક્ષક કોષો પર્ણરંધ્રને ખોલવા અને બંધ કરવાનું કામ કરે છે." },
+            { q: "જમીનમાં કયા પોષકતત્વની ઉણપ પૂરી કરવા ખાતર ઉમેરાય છે?", o: ["નાઇટ્રોજન, ફોસ્ફરસ, પોટેશિયમ", "માત્ર ઑક્સિજન", "માત્ર કાર્બન", "લોખંડ"], a: 0, e: "NPK ખાતરો જમીનની ફળદ્રુપતા જાળવી રાખે છે." }
+          ],
+          "પ્રકરણ ૨: પ્રાણીઓમાં પોષણ": [
+            { q: "મનુષ્યમાં પાચનની શરૂઆત ક્યાંથી થાય છે?", o: ["જઠર", "મુખગુહા", "નાનું આંતરડું", "મોટું આંતરડું"], a: 1, e: "મુખમાં લાળરસ દ્વારા સ્ટાર્ચનું પાચન શરૂ થાય છે." },
+            { q: "શરીરની સૌથી મોટી ગ્રંથિ કઈ છે?", o: ["સ્વાદુપિંડ", "લાળગ્રંથિ", "યકૃત (Liver)", "જઠર"], a: 2, e: "યકૃત પિત્તરસનો સ્ત્રાવ કરે છે." },
+            { q: "પિત્તરસ શેના પાચનમાં મહત્વનો ભાગ ભજવે છે?", o: ["પ્રોટીન", "ચરબી", "કાર્બોદિત", "વિટામિન"], a: 1, e: "પિત્તરસ ચરબીના પાચનમાં મદદ કરે છે." },
+            { q: "ખોરાકનું સંપૂર્ણ પાચન કયા અંગમાં થાય છે?", o: ["જઠર", "નાનું આંતરડું", "મોટું આંતરડું", "અન્નનળી"], a: 1, e: "નાના આંતરડામાં પાચનક્રિયા પૂર્ણ થાય છે." },
+            { q: "પાણી અને ક્ષારોનું શોષણ મુખ્યત્વે ક્યાં થાય છે?", o: ["અન્નનળી", "જઠર", "મોટું આંતરડું", "મુખ"], a: 2, e: "મોટું આંતરડું અપાચિત ખોરાકમાંથી પાણી શોષે છે." },
+            { q: "નાના આંતરડાની અંદરની દીવાલમાં આંગળી જેવા પ્રવર્ધોને શું કહે છે?", o: ["રસાંકુરો", "પર્ણરંધ્ર", "ખોટા પગ", "વાહિની"], a: 0, e: "રસાંકુરો પાચિત ખોરાકના શોષણની સપાટી વધારે છે." },
+            { q: "અમીબા શેની મદદથી ખોરાક પકડે છે?", o: ["સૂંઢ", "ખોટા પગ (પાદાભ)", "દાંત", "જીભ"], a: 1, e: "અમીબા ખોટા પગ વડે ખોરાકને અન્નધાનીમાં લે છે." },
+            { q: "પુખ્ત મનુષ્યમાં દાંતની કુલ સંખ્યા કેટલી હોય છે?", o: ["20", "28", "32", "36"], a: 2, e: "દરેક જડબામાં 16 એમ કુલ 32 દાંત હોય છે." },
+            { q: "લાળરસ સ્ટાર્ચનું શેમાં રૂપાંતર કરે છે?", o: ["પ્રોટીન", "શર્કરા", "ચરબી", "ઍસિડ"], a: 1, e: "લાળરસ સ્ટાર્ચને સરળ શર્કરામાં ફેરવે છે." },
+            { q: "જઠરમાં કયો ઍસિડ ઉત્પન્ન થાય છે?", o: ["સલ્ફ્યુરિક ઍસિડ", "હાઇડ્રોક્લોરિક ઍસિડ", "નાઇટ્રિક ઍસિડ", "એસિટિક ઍસિડ"], a: 1, e: "HCl બેક્ટેરિયાનો નાશ કરે છે અને માધ્યમ ઍસિડિક બનાવે છે." },
+            { q: "ઘાસ ખાનારા પ્રાણીઓમાં સેલ્યુલોઝનું પાચન ક્યાં થાય છે?", o: ["અન્નનળી", "અંધાંત્ર (Caecum)", "જઠર", "મુખ"], a: 1, e: "નાના અને મોટા આંતરડા વચ્ચે આવેલ અંધાંત્રમાં બેક્ટેરિયા સેલ્યુલોઝ પચાવે છે." },
+            { q: "ખોરાક કાપવા અને બચકું ભરવા કયા દાંત વપરાય છે?", o: ["છેદક દાંત", "રાક્ષી દાંત", "અગ્રદાઢ", "દાઢ"], a: 0, e: "આગળના 8 છેદક દાંત કાપવાનું કામ કરે છે." },
+            { q: "પિત્તરસનો સંગ્રહ ક્યાં થાય છે?", o: ["જઠર", "પિત્તાશય", "સ્વાદુપિંડ", "આંતરડું"], a: 1, e: "યકૃતમાંથી બનતો પિત્તરસ પિત્તાશયમાં સંગ્રહાય છે." },
+            { q: "મનુષ્યના નાના આંતરડાની લંબાઈ આશરે કેટલી હોય છે?", o: ["1.5 મીટર", "7.5 મીટર", "15 મીટર", "3 મીટર"], a: 1, e: "નાનું આંતરડું ખૂબ ગૂંચળામય અને આશરે 7.5 મીટર લાંબું હોય છે." },
+            { q: "વાગોળનાર પ્રાણીઓ ગળી ગયેલો ખોરાક ક્યાં સંગ્રહે છે?", o: ["આમાશય (Rumen)", "યકૃત", "મોટું આંતરડું", "પિત્તાશય"], a: 0, e: "ગાય-ભેંસ જેવા પ્રાણીઓ આમાશયમાં ખોરાક સંગ્રહી પછી વાગોળે છે." }
+          ]
+        }
+      },
+      CBSE: {
+        Science: {
+          "Ch 1: Nutrition in Plants": [
+            { q: "Organisms that prepare their own food are called:", o: ["Heterotrophs", "Autotrophs", "Saprotrophs", "Parasites"], a: 1, e: "Green plants are autotrophs as they synthesize food via photosynthesis." },
+            { q: "The green pigment present in leaves is called:", o: ["Haemoglobin", "Chlorophyll", "Xanthophyll", "Carotene"], a: 1, e: "Chlorophyll traps solar energy for photosynthesis." },
+            { q: "Tiny pores on the surface of leaves are known as:", o: ["Stomata", "Guard cells", "Vessels", "Lenticels"], a: 0, e: "Stomata help in exchange of gases." },
+            { q: "Which gas is released during photosynthesis?", o: ["Carbon dioxide", "Nitrogen", "Oxygen", "Hydrogen"], a: 2, e: "Plants take in CO2 and release Oxygen." },
+            { q: "Amarbel (Cuscuta) is an example of a:", o: ["Autotroph", "Parasite", "Saprotroph", "Host"], a: 1, e: "Cuscuta derives ready-made food from the host plant." },
+            { q: "Which of the following is an insectivorous plant?", o: ["Rose", "Pitcher plant", "Cuscuta", "China rose"], a: 1, e: "Pitcher plant traps and digests insects." },
+            { q: "Fungi derive nutrition from dead and decaying matter; they are:", o: ["Parasites", "Saprotrophs", "Autotrophs", "Symbionts"], a: 1, e: "Saprotrophic nutrition involves absorbing nutrients from decaying matter." },
+            { q: "Lichen is a symbiotic association between:", o: ["Alga and Fungus", "Fungus and Bacteria", "Alga and Root", "Bacteria and Virus"], a: 0, e: "Alga provides food and fungus provides shelter and water." },
+            { q: "Which bacterium fixes atmospheric nitrogen in leguminous plants?", o: ["Lactobacillus", "Rhizobium", "Amoeba", "Yeast"], a: 1, e: "Rhizobium lives in root nodules of peas, gram, and beans." },
+            { q: "What is the ultimate source of energy for all living organisms?", o: ["Moon", "Sun", "Water", "Soil"], a: 1, e: "Solar energy drives photosynthesis on Earth." },
+            { q: "Which solution is used to test the presence of starch in leaves?", o: ["Iodine", "Lime water", "Vinegar", "Salt water"], a: 0, e: "Iodine turns blue-black in the presence of starch." },
+            { q: "Solar energy is converted into chemical energy in the form of:", o: ["Carbohydrate", "Fat", "Mineral", "Water"], a: 0, e: "Photosynthesis produces carbohydrates (glucose/starch)." },
+            { q: "Mushroom is a type of:", o: ["Alga", "Fungus", "Fern", "Moss"], a: 1, e: "Mushroom is a non-green saprotrophic fungus." },
+            { q: "Stomata are surrounded by:", o: ["Root hairs", "Guard cells", "Xylem", "Phloem"], a: 1, e: "Guard cells regulate the opening and closing of stomata." },
+            { q: "Fertilizers and manures are added to soil mainly to replenish:", o: ["Nitrogen, Potassium, Phosphorus", "Oxygen", "Carbon", "Hydrogen"], a: 0, e: "NPK nutrients are essential for healthy plant growth." }
+          ],
+          "Ch 2: Nutrition in Animals": [
+            { q: "Digestion in humans begins in the:", o: ["Stomach", "Buccal cavity", "Small intestine", "Oesophagus"], a: 1, e: "Saliva breaks down starch into sugars in the mouth." },
+            { q: "Which is the largest gland in the human body?", o: ["Pancreas", "Liver", "Salivary gland", "Thyroid"], a: 1, e: "The liver secretes bile juice." },
+            { q: "Bile juice plays an important role in the digestion of:", o: ["Proteins", "Fats", "Carbohydrates", "Vitamins"], a: 1, e: "Bile emulsifies fats for easier digestion." },
+            { q: "Complete digestion of food takes place in the:", o: ["Stomach", "Small intestine", "Large intestine", "Rectum"], a: 1, e: "Intestinal juices complete the breakdown of all nutrients." },
+            { q: "Water and salts are absorbed mainly in the:", o: ["Small intestine", "Large intestine", "Stomach", "Oesophagus"], a: 1, e: "The large intestine absorbs water from undigested food." },
+            { q: "Finger-like projections on the inner walls of the small intestine are called:", o: ["Villi", "Cilia", "Pseudopodia", "Flagella"], a: 0, e: "Villi increase the surface area for absorption." },
+                  { q: "Amoeba captures its food using:", o: ["Tentacles", "Pseudopodia", "Cilia", "Teeth"], a: 1, e: "Pseudopodia (false feet) engulf food particles into a food vacuole." },
+            { q: "How many permanent teeth does an adult human normally have?", o: ["20", "28", "32", "36"], a: 2, e: "16 teeth in each jaw make 32 permanent teeth." },
+            { q: "Saliva breaks down starch into:", o: ["Amino acids", "Sugars", "Fatty acids", "Glycerol"], a: 1, e: "Salivary amylase converts starch into simple sugars." },
+            { q: "Which acid is secreted by the inner lining of the stomach?", o: ["Sulphuric acid", "Hydrochloric acid", "Nitric acid", "Acetic acid"], a: 1, e: "HCl kills harmful bacteria and activates digestive juices." },
+            { q: "In ruminants, cellulose is digested in a sac-like structure called:", o: ["Rumen", "Caecum", "Liver", "Gall bladder"], a: 1, e: "Bacteria in the caecum help digest cellulose." },
+            { q: "Which teeth are used for cutting and biting?", o: ["Incisors", "Canines", "Premolars", "Molars"], a: 0, e: "The front 8 incisors are sharp for biting." },
+            { q: "Bile juice is stored in a sac called the:", o: ["Pancreas", "Gall bladder", "Stomach", "Caecum"], a: 1, e: "The gall bladder stores bile produced by the liver." },
+            { q: "What is the approximate length of the human small intestine?", o: ["1.5 metres", "7.5 metres", "12 metres", "3 metres"], a: 1, e: "The highly coiled small intestine is about 7.5 m long." },
+            { q: "Grass-eating animals quickly swallow grass and store it in the:", o: ["Rumen", "Oesophagus", "Rectum", "Liver"], a: 0, e: "The stored cud in the rumen is later chewed again." }
+          ]
+        }
+      }
+    };
+        let curQs = [], idx = 0, score = 0, answered = false;
+
+    function updateChapters() {
+      const b = document.getElementById('boardSel').value;
+      const s = document.getElementById('subSel').value;
+      const chapSel = document.getElementById('chapSel');
+      chapSel.innerHTML = '';
+      Object.keys(quizData[b][s]).forEach(ch => {
+        const opt = document.createElement('option');
+        opt.value = ch; opt.innerText = ch;
+        chapSel.appendChild(opt);
+      });
+    }
+
+    function startQuiz() {
+      const b = document.getElementById('boardSel').value;
+      const s = document.getElementById('subSel').value;
+      const c = document.getElementById('chapSel').value;
+      curQs = quizData[b][s][c];
+      idx = 0; score = 0;
+      document.getElementById('resBox').style.display = 'none';
+      document.getElementById('quizBox').style.display = 'block';
+      showQ();
+      }
+          function showQ() {
+      answered = false;
+      const item = curQs[idx];
+      document.getElementById('qCount').innerText = `પ્રશ્ન ${idx + 1}/${curQs.length}`;
+      document.getElementById('scoreTxt').innerText = `સ્કોર: ${score}`;
+      document.getElementById('qText').innerText = item.q;
+      document.getElementById('expBox').style.display = 'none';
+      document.getElementById('nextBtn').style.display = 'none';
+      let html = '';
+      item.o.forEach((op, i) => {
+        html += `<button class="opt" id="op${i}" onclick="checkAns(${i})">${op}</button>`;
+      });
+      document.getElementById('optList').innerHTML = html;
+    }
+
+    function checkAns(i) {
+      if (answered) return;
+      answered = true;
+      const item = curQs[idx];
+      if (i === item.a) {
+        score++;
+        document.getElementById('op' + i).classList.add('correct');
+      } else {
+        document.getElementById('op' + i).classList.add('wrong');
+        document.getElementById('op' + item.a).classList.add('correct');
+      }
+      document.getElementById('scoreTxt').innerText = `સ્કોર: ${score}`;
+      const exp = document.getElementById('expBox');
+      exp.innerText = "💡 સમજૂતી: " + item.e;
+      exp.style.display = 'block';
+      document.getElementById('nextBtn').style.display = 'block';
+    }
+
+    function nextQ() {
+      idx++;
+      if (idx < curQs.length) showQ();
+      else {
+        document.getElementById('quizBox').style.display = 'none';
+        const res = document.getElementById('resBox');
+        res.style.display = 'block';
+        res.innerHTML = `<h2 style="color:#fbbf24;">🎉 ક્વિઝ પૂર્ણ!</h2><p style="font-size:1.2rem; margin:12px 0;">તમારો સ્કોર: <b>${score} / ${curQs.length}</b></p><button class="start" onclick="startQuiz()">🔄 ફરીથી પ્રયત્ન કરો</button>`;
+      }
+    }
+
+    updateChapters();
+  </script>
+</body>
+</html>
