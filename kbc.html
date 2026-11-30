@@ -115,27 +115,50 @@
       { q: "ભારતના બંધારણના ઘડવૈયા તરીકે કોણ ઓળખાય છે?", o: ["સરદાર પટેલ", "જવાહરલાલ નેહરુ", "ડૉ. બી. આર. આંબેડકર", "રાજેન્દ્ર પ્રસાદ"], a: 2 }
     ];
 
-    const extraQ = { q: "ગીર રાષ્ટ્રીય ઉદ્યાન કયા પ્રાણી માટે વિશ્વભરમાં પ્રખ્યાત છે?", o: ["એશિયાટિક સિંહ", "વાઘ", "કાળિયાર", "ઘુડખર"], a: 0 };
+        const extraQ = { q: "ગીર રાષ્ટ્રીય ઉદ્યાન કયા પ્રાણી માટે જાણીતું છે?", o: ["વાઘ", "એશિયાટિક સિંહ", "હાથી", "દીપડો"], a: 1 };
 
-        function speakHost(text) {
+    function speakHost(text) {
       if (!voiceOn || !('speechSynthesis' in window)) return;
       window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(text);
+      const cleanText = text.replace(/[\u{1F600}-\u{1F6FF}|\u{2600}-\u{26FF}|\u{2700}-\u{27BF}|\u{1F900}-\u{1F9FF}|\u{1F300}-\u{1F5FF}]/gu, '');
+      const u = new SpeechSynthesisUtterance(cleanText);
+      u.lang = 'gu-IN';
       const voices = window.speechSynthesis.getVoices();
-      const maleVoice = voices.find(v => (v.lang.includes('gu') || v.lang.includes('hi')) && (v.name.toLowerCase().includes('male') || v.name.toLowerCase().includes('ravi') || v.name.toLowerCase().includes('hemant') || v.name.toLowerCase().includes('madhur') || v.name.toLowerCase().includes('prabhat')));
-      if (maleVoice) {
-        u.voice = maleVoice;
-      } else {
-        u.lang = 'hi-IN';
-      }
-      u.pitch = 0.45;
-      u.rate = 0.90;
+      const guVoice = voices.find(v => v.lang.includes('gu')) || voices.find(v => v.lang.includes('hi'));
+      if (guVoice) u.voice = guVoice;
+      u.pitch = 0.96;
+      u.rate = 0.92;
       window.speechSynthesis.speak(u);
     }
-    if ('speechSynthesis' in window) { window.speechSynthesis.getVoices(); }
-    
+
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+      window.speechSynthesis.getVoices();
+    }
 
     function playTone(freq, dur) {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.frequency.value = freq;
+        osc.type = 'triangle';
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        gain.gain.exponentialRampToValueAtTime(0.00001, ctx.currentTime + dur);
+        osc.stop(ctx.currentTime + dur);
+      } catch(e) {}
+    }
+
+    function toggleVoice() {
+      voiceOn = !voiceOn;
+      if (!voiceOn && 'speechSynthesis' in window) window.speechSynthesis.cancel();
+      document.getElementById('voiceToggle').innerText = voiceOn ? '🔊 હોસ્ટ અવાજ: ON' : '🔇 હોસ્ટ અવાજ: OFF';
+    }
+
+    function startGame() {
+      
       try {
         const ctx = new (window.AudioContext || window.webkitAudioContext)();
         const osc = ctx.createOscillator();
